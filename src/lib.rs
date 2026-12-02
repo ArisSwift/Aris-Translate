@@ -20,11 +20,6 @@ pub mod theme;
 pub mod tray;
 pub mod trigger;
 
-/// Where the engine, its models and its themes live.
-///
-/// A shortcut or a launcher starts the app from some other directory, so the
-/// paths cannot be relative to the current one. Walk up from the binary, then
-/// fall back to where it was built from.
 /// Where the main window listens, and where a second copy of it finds the
 /// first one. The runtime dir is per-login and cleaned by the system.
 pub fn window_socket_path() -> std::path::PathBuf {
@@ -34,6 +29,11 @@ pub fn window_socket_path() -> std::path::PathBuf {
     dir.join("aris-translate-window.sock")
 }
 
+/// Where the engine, its models and its themes live.
+///
+/// A shortcut or a launcher starts the app from some other directory, so the
+/// paths cannot be relative to the current one. Walk up from the binary, then
+/// fall back to where it was built from.
 pub fn project_root() -> std::path::PathBuf {
     let mut candidates = Vec::new();
     if let Ok(exe) = std::env::current_exe() {

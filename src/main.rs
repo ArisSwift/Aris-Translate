@@ -24,6 +24,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
 
     if args.iter().any(|a| a == "trigger") {
+        // A shortcut with nothing behind it does nothing at all, which reads as
+        // a broken key. Start the daemon and wait for it instead.
+        aris_translate::launch::ensure_daemon()?;
         trigger::poke()?;
         return Ok(());
     }
@@ -47,7 +50,14 @@ fn flag(args: &[String], name: &str) -> Option<String> {
 }
 
 fn run(forced: Option<String>) -> Result<(), Box<dyn std::error::Error>> {
-    let server = Server::bind()?;
+    let server = match Server::bind() {
+        Ok(server) => server,
+        Err(why) if why.kind() == std::io::ErrorKind::AddrInUse => {
+            eprintln!("already running, in the tray");
+            return Ok(());
+        }
+        Err(why) => return Err(why.into()),
+    };
     let mut overlay = Overlay::new()?;
     let theme = system_theme();
 

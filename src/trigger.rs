@@ -27,8 +27,17 @@ pub struct Server {
 }
 
 impl Server {
+    /// Takes the socket for this process. One that is already taken stays with
+    /// whoever has it: two daemons would fight over the shortcut.
     pub fn bind() -> std::io::Result<Self> {
         let path = socket_path();
+        if UnixStream::connect(&path).is_ok() {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::AddrInUse,
+                "another daemon is listening",
+            ));
+        }
+        // Nobody answered: the file is a leftover from a daemon that was killed.
         let _ = std::fs::remove_file(&path);
         let listener = UnixListener::bind(&path)?;
         listener.set_nonblocking(true)?;

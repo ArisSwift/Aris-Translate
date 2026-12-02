@@ -1,0 +1,8 @@
+# Raven is a C library this crate links against, so its folder is needed at
+# build time, and its shared object at run time. Keeping both here means
+# `cargo run` works with no environment set by hand.
+[env]
+RAVEN_LIB_DIR = { value = "/mnt/arizen/Github/Raven/build", force = false }
+
+[build]
+rustflags = ["-C", "link-arg=-Wl,-rpath,/mnt/arizen/Github/Raven/build"]

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Aris Translate
+Comment=Translate whatever is highlighted
+Exec=/mnt/arizen/Github/Aris-Translate/target/release/aris-translate
+Terminal=false
+Categories=Utility;
+StartupWMClass=aris-translate

@@ -1,0 +1,20 @@
+[package]
+name = "aris-translate"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+memmap2 = "0.9"
+cosmic-text = "0.12"
+serde_json = "1.0.154"
+os_pipe = "1.2.3"
+libc = "0.2.191"
+zbus = "6.6.0"
+tokio = { version = "1.54.1", features = ["rt"] }
+ksni = { version = "0.3.8", features = ["blocking"] }
+
+[profile.release]
+opt-level = 3

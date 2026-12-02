@@ -1,0 +1,15 @@
+[package]
+name = "aris-translate-window"
+version = "0.1.0"
+edition = "2021"
+
+# Its own workspace on purpose. The core crate's `cargo test` must never have to
+# build Raven, which needs libraven built with CMake first.
+[workspace]
+
+[dependencies]
+aris-translate = { path = ".." }
+raven-gui = { path = "../../Raven/bindings/rust" }
+
+[profile.release]
+opt-level = 3

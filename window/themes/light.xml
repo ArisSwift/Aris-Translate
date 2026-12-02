@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The light window: white paper, our blue, nothing tinted behind the tabs. -->
+<Theme Name="ArisLight" Base="Light" Accent="#1C6CE8" CornerRadius="10">
+	<Colors Window="#FFFFFF" Panel="#FFFFFF" Header="#FFFFFF" TabActive="#FFFFFF"/>
+	<Metrics ControlHeight="32" Spacing="8"/>
+
+	<!-- the box you type in: plain white, so it reads as editable -->
+	<Style Class="edit" Panel="#FFFFFF" CornerRadius="8"/>
+	<!-- the box the translation lands in: a shade back -->
+	<Style Class="card" Panel="#F6F6F7" CornerRadius="8"/>
+
+	<!-- the tab bar is the window itself: no groove behind the titles -->
+	<Style Widget="TabView" Part="Header" Background="#00000000"/>
+	<!-- the tab that is on: a soft blue pill and the accent as its word -->
+	<Style Widget="TabView" Part="Indicator" Background="#EAF2FE" BorderColor="#00000000"/>
+	<Style Widget="TabView" Part="Tab" State="Selected" Foreground="#1C6CE8"/>
+
+	<Style Widget="Label" Class="hint" Text="#6B7280" FontSize="12"/>
+	<Style Widget="Label" Class="dir" Text="#71717A" FontSize="12"/>
+	<Style Widget="Label" Class="kbd" Text="#5C646E" Panel="#0000000A" CornerRadius="4" FontSize="12"/>
+</Theme>

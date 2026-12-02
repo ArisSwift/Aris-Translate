@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The dark window: same blue, lightened so it still reads on black. -->
+<Theme Name="ArisDark" Base="Dark" Accent="#3D8BFF" CornerRadius="10">
+	<Colors Window="#0B0B0D" Panel="#0B0B0D" Header="#0B0B0D" TabActive="#0B0B0D"/>
+	<Metrics ControlHeight="32" Spacing="8"/>
+
+	<Style Class="edit" Panel="#0B0B0D" CornerRadius="8"/>
+	<Style Class="card" Panel="#141417" CornerRadius="8"/>
+
+	<!-- no groove behind the titles, the window shows through -->
+	<Style Widget="TabView" Part="Header" Background="#00000000"/>
+	<Style Widget="TabView" Part="Indicator" Background="#12233C" BorderColor="#00000000"/>
+	<Style Widget="TabView" Part="Tab" State="Selected" Foreground="#3D8BFF"/>
+
+	<Style Widget="Label" Class="hint" Text="#9A9AA4" FontSize="12"/>
+	<Style Widget="Label" Class="dir" Text="#9A9AA4" FontSize="12"/>
+	<Style Widget="Label" Class="kbd" Text="#9A9AA4" Panel="#FFFFFF0F" CornerRadius="4" FontSize="12"/>
+</Theme>

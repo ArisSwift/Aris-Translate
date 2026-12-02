@@ -4,6 +4,10 @@
 	<Colors Window="#0B0B0D" Panel="#0B0B0D" Header="#0B0B0D" TabActive="#0B0B0D"/>
 	<Metrics ControlHeight="32" Spacing="8"/>
 
+	<!-- the window itself: near-black with rounded corners, and a hairline so
+	     the edge still reads against a dark desktop -->
+	<Style Class="shell" Background="#0B0B0D" CornerRadius="12" BorderColor="#FFFFFF1F" BorderWidth="1"/>
+
 	<Style Class="edit" Panel="#0B0B0D" CornerRadius="8"/>
 	<Style Class="card" Panel="#141417" CornerRadius="8"/>
 

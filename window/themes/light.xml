@@ -4,6 +4,10 @@
 	<Colors Window="#FFFFFF" Panel="#FFFFFF" Header="#FFFFFF" TabActive="#FFFFFF"/>
 	<Metrics ControlHeight="32" Spacing="8"/>
 
+	<!-- the window itself: white paper with rounded corners, so the desktop
+	     shows through them instead of squaring the frame off -->
+	<Style Class="shell" Background="#FFFFFF" CornerRadius="12" BorderColor="#E4E4E7" BorderWidth="1"/>
+
 	<!-- the box you type in: plain white, so it reads as editable -->
 	<Style Class="edit" Panel="#FFFFFF" CornerRadius="8"/>
 	<!-- the box the translation lands in: a shade back -->

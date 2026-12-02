@@ -31,7 +31,8 @@ use aris_translate::theme;
 use raven::*;
 
 const XML: &str = r##"
-<Window Title="Translator" Width="780" Height="340" MinWidth="640" MinHeight="340" CustomHeader="true">
+<Window Title="Translator" Width="780" Height="340" MinWidth="640" MinHeight="340" CustomHeader="true" Transparent="true" ClearColor="#00000000">
+	<Border Class="shell" Slot.Fill="1">
 	<VBox Spacing="0">
 		<HeaderBar Buttons="Close" Background="false" WindowDrag="true" Slot.Padding="14,8,10,8">
 			<Border Background="#1C6CE8" CornerRadius="7" Slot.VAlign="Center">
@@ -103,6 +104,7 @@ const XML: &str = r##"
 			<Label Name="dir" Class="dir" Text="Chinese to English"/>
 		</HBox>
 	</VBox>
+	</Border>
 	<Shortcut Keys="Ctrl+Return" Action="translate"/>
 	<Shortcut Keys="Ctrl+R" Action="replace"/>
 	<Shortcut Keys="Ctrl+Shift+C" Action="copy"/>
